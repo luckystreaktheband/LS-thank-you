@@ -222,7 +222,7 @@ img {
   background: var(--yellow);
   color: var(--navy);
   border: 3px solid var(--navy);
-  font-family: var(--font-body);
+  font-family: var(--font-label);
   font-size: 1rem;
   font-weight: 800;
   letter-spacing: 0.05em;
@@ -262,7 +262,7 @@ img {
   min-height: 3.5rem;
   padding: 0.75rem 1.25rem;
   border: var(--border) solid var(--navy);
-  font-family: var(--font-body);
+  font-family: var(--font-label);
   font-size: 1.15rem;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -324,16 +324,28 @@ img {
   pointer-events: none;
 }
 .deco--a {
-  top: 5.25rem;
+  top: 4.75rem;
   right: 0.1rem;
-  width: 3rem;
+  width: 2.5rem;
   transform: rotate(14deg);
 }
 .deco--b {
   bottom: 9.5rem;
-  left: 0.1rem;
+  left: 0.25rem;
   width: 2.75rem;
   transform: rotate(-20deg);
+}
+.deco--c {
+  top: .4rem;
+  left: 1.75rem;
+  width: 2rem;
+  transform: rotate(-14deg);
+}
+.deco--d {
+  bottom: 32rem;
+  right: 1rem;
+  width: 4rem;
+  transform: rotate(20deg);
 }
 
 
@@ -357,6 +369,16 @@ img {
     bottom: 10rem;
     left: 1rem;
     width: 3rem;
+  }
+  .deco--c {
+  top: 1.5rem;
+  left: 1.75rem;
+  width: 2.75rem;
+  }
+  .deco--d {
+    bottom: 34rem;
+    right: 1rem;
+    width: 4rem;
   }
 }
 
@@ -398,5 +420,5 @@ img {
   }
 }
 
-.music__link { margin: 1.25rem 0 0; font-weight: 800; }
+.music__link { margin: 1.25rem 0 0; font-family: var(--font-label); font-weight: 800; }
 .music__link a { color: var(--navy); }
