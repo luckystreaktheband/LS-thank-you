@@ -154,6 +154,7 @@ img {
 /* Every block sits above the dots and stars. */
 .page > .thanks,
 .page > .video,
+.page > .cta,
 .page > .music,
 .page > .signoff {
   position: relative;
@@ -244,14 +245,16 @@ img {
    7. EMAIL BUTTON + LOGO ROW
    Button on the left, logo on the right. Flexbox lines them up in a row.
    --------------------------------------------------------- */
+.cta {
+  display: flex;
+  justify-content: center;
+}
 .signoff {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  justify-content: flex-end;
   margin-top: 0.5rem;
 }
-
 .btn {
   display: inline-flex;
   align-items: center;
@@ -282,17 +285,19 @@ img {
 
 /* The red email button from your mockup. White on red is 4.6 : 1 contrast. */
 .btn--email {
-  flex: 0 1 11rem;                     /* up to 11rem wide, so the words wrap onto two lines */
+  width: min(100%, 22rem);
+  min-height: 4.5rem;
+  font-size: 1.3rem;
   background: var(--navy);
   color: var(--yellow);
 }
-
 /* The logo, with a hand-drawn dash in front (like "- Lucky Streak" in your mockup). */
 .signoff__sign {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  flex: 0 1 15rem;
+  width: 14rem;
+  max-width: 100%;
   min-width: 0;                        /* lets flex children shrink on narrow phones */
 }
 .signoff__sign::before {
@@ -382,6 +387,7 @@ img {
   .fade-in--2 { animation-delay: 0.25s; }
   .fade-in--3 { animation-delay: 0.45s; }
   .fade-in--4 { animation-delay: 0.65s; }
+  .fade-in--5 { animation-delay: 0.85s; }
 }
 
 /* Reduced motion: also turn off hover/press movement on buttons. */
