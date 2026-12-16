@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<!--
+  LUCKY STREAK "THANK YOU" PAGE  |  index.html
+  ------------------------------------------------------------
+  This is the little page the matchbook QR code opens.
+  This file is the STRUCTURE and CONTENT. The LOOK lives in css/style.css.
+
+  The page has four stacked blocks (same order as your mockup):
+    1. THANK YOU artwork
+    2. Video that starts playing by itself (YouTube)
+    3. Spotify player for "Wide Eyes"
+    4. "Join our email list" button + Lucky Streak logo
+
+  THREE THINGS YOU MUST REPLACE before it works. Search this file for  PASTE
+  to find each one:
+    - PASTE-YOUR-VIDEO-ID-HERE       (YouTube video)
+    - PASTE-YOUR-SPOTIFY-TRACK-ID-HERE (Spotify song)
+    - PASTE-YOUR-SIGNUP-LINK-HERE    (email signup page)
+-->
+<html lang="en">
+<head>
+  <!-- Use the UTF-8 character set so symbols display correctly. -->
+  <meta charset="utf-8">
+
+  <!-- Makes the page fit phone screens (most people will arrive by scanning a QR code on a phone). -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Thank you | Lucky Streak</title>
+  <meta name="description" content="A thank-you from Lucky Streak. Watch the video, listen to Wide Eyes and join the email list.">
+
+  <!--
+    "noindex" asks Google not to list this page in search results, so it stays an easter egg that only
+    people with a matchbook can find. This is a polite request, not security: anyone with the link can still open it.
+  -->
+  <meta name="robots" content="noindex">
+
+  <!-- Colors the browser bar on phones to match the navy. -->
+  <meta name="theme-color" content="#0c004b">
+
+  <!-- The little icon in the browser tab. -->
+  <link rel="icon" type="image/png" href="images/favicon.png">
+
+  <!--
+    Google Fonts. This page only needs two of your three fonts, because the big headline and the logo are pictures:
+    DM Sans (buttons) and Syne Mono (small details). Loading fewer fonts makes the page faster.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@700;800&family=Syne+Mono&display=swap" rel="stylesheet">
+
+  <!-- Our stylesheet (the "css/style.css" path means: the file style.css inside the css folder). -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <!-- <main> holds the page's main content. There is exactly one per page. -->
+  <main class="page">
+
+    <!-- Two decorative red stars. alt="" + aria-hidden="true" tell screen readers to ignore them. -->
+    <img class="deco deco--a" src="images/star-red.png" alt="" aria-hidden="true" width="360" height="300">
+    <img class="deco deco--b" src="images/star-red.png" alt="" aria-hidden="true" width="360" height="300">
+
+    <!-- =====================================================
+         BLOCK 1: THANK YOU
+         The h1 is the page's main heading. It holds the artwork picture; the alt text "Thank you"
+         is what screen readers read. The classes "fade-in fade-in--N" make blocks fade up one after another.
+         ===================================================== -->
+    <h1 class="thanks fade-in fade-in--1">
+      <img src="images/thank-you.png" alt="Thank you" width="1200" height="193">
+    </h1>
+
+    <!-- =====================================================
+         BLOCK 2: THE VIDEO (starts playing by itself)
+         <section> groups related content. The visually hidden h2 gives screen-reader users a heading
+         without changing how the page looks.
+         ===================================================== -->
+    <section class="video fade-in fade-in--2" aria-labelledby="video-title">
+      <h2 id="video-title" class="visually-hidden">Thank you video</h2>
+
+      <div class="frame frame--video">
+        <!--
+          THE YOUTUBE EMBED. Everything after the "?" in the address are settings:
+            autoplay=1     start playing as soon as the page loads
+            mute=1         start with the sound off (phones and browsers BLOCK autoplay with sound)
+            playsinline=1  on iPhones, play inside the page instead of jumping to full screen
+            rel=0          after the video, only suggest videos from your own channel
+            enablejsapi=1  allows our "Tap for sound" button (see the script at the bottom) to control it
+          Replace PASTE-YOUR-VIDEO-ID-HERE with your video's ID (the letters/numbers after "v=" in its YouTube address).
+          The "allow" list gives the player permission to autoplay. Do not remove it.
+          Do NOT add loading="lazy" to this iframe; lazy loading can stop autoplay.
+        -->
+        <iframe
+          id="thank-you-video"
+          src="https://www.youtube.com/embed/PASTE-YOUR-VIDEO-ID-HERE?autoplay=1&amp;mute=1&amp;playsinline=1&amp;rel=0&amp;enablejsapi=1"
+          title="Lucky Streak thank you video"
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+
+      <!-- The sound button. It starts hidden ("hidden") and the script reveals it, so people
+           with JavaScript off never see a button that does nothing. -->
+      <button class="sound-btn" id="sound-btn" type="button" hidden>
+        <!-- A little speaker icon drawn as an SVG. aria-hidden because the words next to it say the same thing. -->
+        <svg class="sound-btn__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M3 9v6h4l5 4V5L7 9H3z"/>
+          <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>
+        </svg>
+        <span id="sound-btn-text">Tap for sound</span>
+      </button>
+    </section>
+
+    <!-- =====================================================
+         BLOCK 3: THE SPOTIFY PLAYER
+         ===================================================== -->
+    <section class="music fade-in fade-in--3" aria-labelledby="music-title">
+      <h2 id="music-title" class="visually-hidden">Listen to Wide Eyes on Spotify</h2>
+
+      <div class="frame frame--music">
+        <!--
+          Paste your Spotify embed here. Spotify gives you this exact code (see the guide).
+          Replace PASTE-YOUR-SPOTIFY-TRACK-ID-HERE with the song's ID.
+          height="152" is Spotify's compact player. KEEP allow="... encrypted-media ..." exactly as it is:
+          if it is removed, Spotify plays only a short preview.
+        -->
+        <iframe
+          src="https://open.spotify.com/embed/track/3JC647XxrWk22gjlZlnUyx?utm_source=generator&theme=0&si=4c24b527840048c3"
+          title="Wide Eyes by Lucky Streak on Spotify"
+          width="100%" height="152"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"></iframe>
+      </div>
+      <p class="music__link"><a href="https://open.spotify.com/track/3JC647XxrWk22gjlZlnUyx" target="_blank" rel="noopener noreferrer">Open Wide Eyes in Spotify</a></p>
+    </section>
+
+    <!-- =====================================================
+         BLOCK 4: EMAIL BUTTON + LOGO
+         The button is a link (<a>) styled like a button, because it takes you to another page.
+         target="_blank" opens the signup in a new tab so the music keeps playing here.
+         rel="noopener noreferrer" is a safety setting that should always accompany target="_blank".
+         ===================================================== -->
+    <footer class="signoff fade-in fade-in--4">
+      <a class="btn btn--email" href="https://docs.google.com/forms/d/e/1FAIpQLSe98yRpDTf2LYkJsBbqH3ErM3n4mcVgC92EoKiwtlIEQkL1og/viewform" target="_blank" rel="noopener noreferrer">
+        Join our email list
+        <!-- Screen-reader-only reminder that the link opens a new tab. -->
+        <span class="visually-hidden">(opens in a new tab)</span>
+      </a>
+
+      <!-- The hand-drawn dash in front of the logo is added in CSS. The logo's alt text is its name. -->
+      <div class="signoff__sign">
+        <img src="images/logo-wordmark.png" alt="Lucky Streak" width="640" height="349">
+      </div>
+    </footer>
+
+  </main>
+
+  <!--
+    SOUND BUTTON SCRIPT (JavaScript). Why we need it: browsers only allow autoplay when the video is MUTED.
+    So the video starts silent, and this button lets a fan turn the sound on. A tap on our button counts as the
+    "permission" browsers require to play sound.
+    It works by sending short messages to the YouTube player inside the iframe (YouTube's documented way to
+    control an embedded player). If this script ever fails, the video still plays, and the fan can use
+    YouTube's own speaker icon.
+  -->
+  <script>
+    // Wrapping everything in (function () { ... })() keeps our variable names private.
+    (function () {
+      const video = document.getElementById('thank-you-video'); // the YouTube iframe
+      const button = document.getElementById('sound-btn');      // our button
+      const label = document.getElementById('sound-btn-text');  // the words inside the button
+      if (!video || !button) return;                            // safety: stop if something is missing
+
+      button.hidden = false;      // JavaScript is working, so reveal the button
+      let muted = true;           // the video starts muted
+
+      // Sends one command to the YouTube player. "func" is the command's name (for example "unMute").
+      // The second argument limits who can receive the message to YouTube only.
+      function sendCommand(func, args) {
+        video.contentWindow.postMessage(
+          JSON.stringify({ event: 'command', func: func, args: args || [] }),
+          'https://www.youtube.com'
+        );
+      }
+
+      button.addEventListener('click', function () {
+        if (muted) {
+          sendCommand('unMute');
+          sendCommand('setVolume', [100]);
+          sendCommand('playVideo');          // in case the browser paused it
+          label.textContent = 'Mute';
+        } else {
+          sendCommand('mute');
+          label.textContent = 'Tap for sound';
+        }
+        muted = !muted;
+      });
+    })();
+  </script>
+</body>
+</html>
